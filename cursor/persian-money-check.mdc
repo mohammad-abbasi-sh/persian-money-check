@@ -1,0 +1,26 @@
+---
+description: Audit تومان/ریال amounts in Persian prose — restated prices must agree, Persian digits/separators/percent. Run the bundled checker instead of converting money from memory.
+globs: ["**/*.md", "**/*.txt", "**/*.html", "**/*.json"]
+alwaysApply: false
+---
+
+# Persian money amounts
+
+When writing or reviewing Persian text with prices (تومان/ریال):
+
+- 1 تومان = 10 ریال. Never do this arithmetic, or number-to-words
+  («یک میلیون و پانصد هزار»), from memory — run
+  `python3 skills/persian-money-check/scripts/persian_money_check.py check --file <file>`
+  from the persian-money-check repo, or `convert "<amount>"` / `words <n>`.
+- A price restated in parentheses or after معادل/یعنی must equal the first
+  statement after unit conversion. «۵۰۰ هزار تومان (چهارصد هزار تومان)» and
+  «۲ میلیون تومان معادل ۱۵ میلیون ریال» are both wrong. If the checker
+  reports PMC-01/PMC-02, surface both values — do not guess which is real.
+- Formatting: Persian digits ۰-۹ (never Arabic-Indic ٠-٩, never mixed),
+  thousands ٬, decimal ٫, percent after the number: «۵۰٪».
+  Never `500,000 تومان`, `1.5 میلیون`, `۵۰%` or `%۵۰`.
+- Written Persian: «تومان», not colloquial «تومن».
+- A ریال amount not ending in ۰ is probably a تومان figure with the wrong
+  unit (×10 error) — flag it.
+- «بیلیون» is ambiguous (10^9 vs 10^12) — write میلیارد or تریلیون.
+  Number-word scales descend: میلیارد ← میلیون ← هزار, each once.
